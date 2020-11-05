@@ -22,4 +22,6 @@
   - Adding current source IP address to allow ssh to instance  
 - Associating EC2 instance: i-################# to instance profile: ${AWS_NAMES_PREFIX}-RW_S3toEC2_instance_profile  
 - Checking if instance: i-################# is already up...  
-- running code if needed
+- running code if needed (for example deploy THIS actual code to the instance)
+
+Instance created in such way is already prepared to mimic the same whole process from inside of that instance (all permissions are already assigned)
