@@ -65,8 +65,8 @@ $ ./aws_deploy -o var_deploy
 15:59:16 aws_deploy [${HOSTNAME}  7.0.0] PROGRS: [▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊] 100%  
 15:59:16 aws_deploy [${HOSTNAME}  7.0.0] PROGRS: [▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊] 100%  
 16:00:23 aws_deploy [${HOSTNAME}  7.0.0] 2 INFO:       Instance i-################# is up  
-16:00:25 aws_deploy [${HOSTNAME}  7.0.0] 2 INFO:
-16:00:25 aws_deploy [${HOSTNAME}  7.0.0] 2 INFO: Deployment of AWS instance i-################# (IP: ###.###.###.###) took 19.5745 [s]
-16:00:25 aws_deploy [${HOSTNAME}  7.0.0] 2 INFO:   Instance i-################# is ready after 73.4108 [s]
-16:00:25 aws_deploy [${HOSTNAME}  7.0.0] 2 INFO: Archiving all logs and tmp files into: /home/${USER}/aws_deploy_2020.11.05-15.58.22.tar.xz
-16:00:25 aws_deploy [${HOSTNAME}  7.0.0] 2 INFO:   All tmp and log files has just been archived in: /home/${USER}/var_deploy
+16:00:25 aws_deploy [${HOSTNAME}  7.0.0] 2 INFO:  
+16:00:25 aws_deploy [${HOSTNAME}  7.0.0] 2 INFO: Deployment of AWS instance i-################# (IP: ###.###.###.###) took 19.5745 [s]  
+16:00:25 aws_deploy [${HOSTNAME}  7.0.0] 2 INFO:   Instance i-################# is ready after 73.4108 [s]  
+16:00:25 aws_deploy [${HOSTNAME}  7.0.0] 2 INFO: Archiving all logs and tmp files into: /home/${USER}/aws_deploy_2020.11.05-15.58.22.tar.xz  
+16:00:25 aws_deploy [${HOSTNAME}  7.0.0] 2 INFO:   All tmp and log files has just been archived in: /home/${USER}/var_deploy  
