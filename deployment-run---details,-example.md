@@ -1,17 +1,12 @@
-$ ./aws_deploy -o var_deploy  
-DEBG: Checking if needed tools exists: ip, grepcidr, ifconfig  
-DEBG: You are currently connected from VPN: ###.###.###.###  
-DEBG: [ config calls (in line: 206) config_extra ]  
-DEBG: [ config calls (in line: 210) config_aws ]  
-DEBG: [ aws_deploy calls (in line: 20) config ]  
-EXECUTE: [ ./aws_deploy -o var_deploy  ]  
-INFO: Preparation of KeyPairs for accessing EC2 deployed instance  
-INFO:   I found id_rsa key of current user: ${USER}, making fingerprint  
-INFO:     Checking if current user: ${USER} fingerprint exists in AWS EC2  
-WARN:       Current user key doesn't exists in AWS EC2  
-INFO:         Importing...  
-INFO:           Imported key: key-################  
-INFO:  
+# prerequisites
+
+# deployment order:
+- Preparation of KeyPairs for accessing EC2 deployed instance  
+  -   I found id_rsa key of current user: ${USER}, making fingerprint  
+  -     Checking if current user: ${USER} fingerprint exists in AWS EC2  
+  -       Current user key doesn't exists in AWS EC2  
+  -         Importing...  
+
 INFO: Trying to figure it out the newest AMI:  
 INFO:   The latest one seems to be this one: ami-################  
 INFO:     And it is available...  
