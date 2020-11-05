@@ -1,7 +1,7 @@
-$ ./aws_deploy -o var_deploy
-15:58:22 aws_deploy [${HOSTNAME}  7.0.0] 2 DEBG: Checking if needed tools exists: ip, grepcidr, ifconfig
-15:58:22 aws_deploy [${HOSTNAME}  7.0.0] 2 DEBG: You are currently connected from VPN: ###.###.###.###
-15:58:23 aws_deploy [${HOSTNAME}  7.0.0] 2 DEBG: [ config calls (in line: 206) config_extra ]
+$ ./aws_deploy -o var_deploy  
+15:58:22 aws_deploy [${HOSTNAME}  7.0.0] 2 DEBG: Checking if needed tools exists: ip, grepcidr, ifconfig  
+15:58:22 aws_deploy [${HOSTNAME}  7.0.0] 2 DEBG: You are currently connected from VPN: ###.###.###.###  
+15:58:23 aws_deploy [${HOSTNAME}  7.0.0] 2 DEBG: [ config calls (in line: 206) config_extra ]  
 15:58:23 aws_deploy [${HOSTNAME}  7.0.0] 2 DEBG: [ config calls (in line: 210) config_aws ]
 15:58:23 aws_deploy [${HOSTNAME}  7.0.0] 2 DEBG: [ aws_deploy calls (in line: 20) config ]
 15:58:23 EXECUTE: [ ./aws_deploy -o var_deploy  ]
