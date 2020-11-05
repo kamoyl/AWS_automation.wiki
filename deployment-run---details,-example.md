@@ -6,13 +6,10 @@
        Checking if current user: ${USER} fingerprint exists in AWS EC2  
          Current user key doesn't exists in AWS EC2  
            Importing...  ```
+- choosing the newest own AMI, and it's availability
+- Checking if appropriate role (${AWS_NAMES_PREFIX}-RW_S3toEC2_role) for EC2 instances exists
+  - if doesn't exist - creating
 
-INFO: Trying to figure it out the newest AMI:  
-INFO:   The latest one seems to be this one: ami-################  
-INFO:     And it is available...  
-INFO:  
-INFO: Checking if appropriate role (${AWS_NAMES_PREFIX}-RW_S3toEC2_role) for EC2 instances exists  
-WARN:   Role ${AWS_NAMES_PREFIX}-RW_S3toEC2_role doesn't exist  
 INFO:     Creating role: ${AWS_NAMES_PREFIX}-RW_S3toEC2_role  
 INFO:       Role ${AWS_NAMES_PREFIX}-RW_S3toEC2_role with permissions boundary ARN: ${PERMISSIONS_BOUNDARY_ARN} has just been created  
 INFO: Checking if appropriate policy (${AWS_NAMES_PREFIX}-RW_S3toEC2_policy) for EC2 instances exists  
