@@ -1,6 +1,12 @@
 # prerequisites
+- linux shell (BASH)
+- AWS CLI v2
+- slack account (not mandatory, but helpful) with ${SLACK_WEB_HOOK} and ${SLACK_TOKEN} to access a channel
+- all mentioned in that wiki shell variables like: ${AWS_NAMES_PREFIX}
+- own AMI (it is not mandatory, but it simplifies a bit)
 
 # deployment order:
+- checking access to AWS environment
 - Preparation of KeyPairs for accessing EC2 deployed instance  
   - looking for id_rsa key of current user: ${USER}, making fingerprint  
   - Checking if current user: ${USER} fingerprint exists in AWS and if doesn't then importing 
