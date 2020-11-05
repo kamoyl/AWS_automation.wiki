@@ -6,35 +6,24 @@
 >     Checking if current user: ${USER} fingerprint exists in AWS EC2  
 >       Current user key doesn't exists in AWS EC2  
 >         Importing...  
-- choosing the newest own AMI, and it's availability
-- Checking if appropriate role (${AWS_NAMES_PREFIX}-RW_S3toEC2_role) for EC2 instances exists
-  - if doesn't exist - creating
 
-INFO:     Creating role: ${AWS_NAMES_PREFIX}-RW_S3toEC2_role  
-INFO:       Role ${AWS_NAMES_PREFIX}-RW_S3toEC2_role with permissions boundary ARN: ${PERMISSIONS_BOUNDARY_ARN} has just been created  
-INFO: Checking if appropriate policy (${AWS_NAMES_PREFIX}-RW_S3toEC2_policy) for EC2 instances exists  
-WARN:   Policy ${AWS_NAMES_PREFIX}-RW_S3toEC2_policy doesn't exist  
-INFO:     Creating policy: ${AWS_NAMES_PREFIX}-RW_S3toEC2_policy  
-INFO:       Policy ${AWS_NAMES_PREFIX}-RW_S3toEC2_policy created properly  
-INFO:     Attaching policy: ${AWS_NAMES_PREFIX}-RW_S3toEC2_policy to role: ${AWS_NAMES_PREFIX}-RW_S3toEC2_role  
-INFO:       Policy: ${AWS_NAMES_PREFIX}-RW_S3toEC2_policy attached properly to role: ${AWS_NAMES_PREFIX}-RW_S3toEC2_role  
-INFO: Checking if appropriate instance profile (${AWS_NAMES_PREFIX}-RW_S3toEC2_instance_profile) exists  
-WARN:   Instance profile ${AWS_NAMES_PREFIX}-RW_S3toEC2_instance_profile doesn't exist  
-INFO:     Creating instance profile ${AWS_NAMES_PREFIX}-RW_S3toEC2_instance_profile  
-INFO:       Instance profile ${AWS_NAMES_PREFIX}-RW_S3toEC2_instance_profile has just been created  
-INFO:     Adding role ${AWS_NAMES_PREFIX}-RW_S3toEC2_role to instance profile ${AWS_NAMES_PREFIX}-RW_S3toEC2_instance_profile  
-INFO:       Role ${AWS_NAMES_PREFIX}-RW_S3toEC2_role has been added successfully to instance profile: ${AWS_NAMES_PREFIX}-RW_S3toEC2_instance_profile  
-INFO: S3 buckets (3 buckets)  
-INFO:   S3 bucket: ${AWS_NAMES_PREFIX}-housekeeping exists  
-INFO:       applying bucket policy (SecureTransport) for ${AWS_NAMES_PREFIX}-housekeeping:  
-INFO:         S3 bucket policy has just been applied  
-INFO:       checking encryption of a bucket ${AWS_NAMES_PREFIX}-housekeeping:  
-INFO:         S3 bucket: ${AWS_NAMES_PREFIX}-housekeeping encryption is already enabled  
-INFO:   S3 bucket: ${AWS_NAMES_PREFIX}-reports exists  
-INFO:       applying bucket policy (SecureTransport) for ${AWS_NAMES_PREFIX}-reports:  
-INFO:         S3 bucket policy has just been applied  
-INFO:       checking encryption of a bucket ${AWS_NAMES_PREFIX}-reports:  
-INFO:         S3 bucket: ${AWS_NAMES_PREFIX}-reports encryption is already enabled  
+- choosing the newest own AMI, and it's availability
+
+- Checking if appropriate role (${AWS_NAMES_PREFIX}-RW_S3toEC2_role) for EC2 instances exists
+  - if doesn't exist - create
+
+- Checking if appropriate policy (${AWS_NAMES_PREFIX}-RW_S3toEC2_policy) for EC2 instances exists
+  - if doesn't exist - create
+  - attaching created/existed policy to created/existed role
+
+- Checking if appropriate instance profile (${AWS_NAMES_PREFIX}-RW_S3toEC2_instance_profile) exists
+  - if doesn't exist - create
+  - adding created/existed role to created/existed instance profile
+
+- Creating/checking S3 buckets:
+  - applying bucket policy (SecureTransport) for ${AWS_NAMES_PREFIX}-housekeeping:
+  - checking encryption of a bucket and applying if needed
+- 
 INFO: Checking if default security group from src ###.###.###.### exists  
 INFO:   Creating default security group for new instance  
 INFO:     Default security group: sg-################# has been created properly  
