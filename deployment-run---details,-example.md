@@ -2,10 +2,10 @@
 
 # deployment order:
 - Preparation of KeyPairs for accessing EC2 deployed instance  
-`     I found id_rsa key of current user: ${USER}, making fingerprint  `
-       `Checking if current user: ${USER} fingerprint exists in AWS EC2  `
-         `Current user key doesn't exists in AWS EC2  `
-           `Importing...  `
+```  I found id_rsa key of current user: ${USER}, making fingerprint  
+       Checking if current user: ${USER} fingerprint exists in AWS EC2  
+         Current user key doesn't exists in AWS EC2  
+           Importing...  ```
 
 INFO: Trying to figure it out the newest AMI:  
 INFO:   The latest one seems to be this one: ami-################  
