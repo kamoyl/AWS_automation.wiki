@@ -2,7 +2,7 @@
 
 # deployment order:
 - Preparation of KeyPairs for accessing EC2 deployed instance  
-```  found id_rsa key of current user: ${USER}, making fingerprint  ```
+>   found id_rsa key of current user: ${USER}, making fingerprint  ```
 ```    Checking if current user: ${USER} fingerprint exists in AWS EC2  ```
 ```      Current user key doesn't exists in AWS EC2  ```
 ```        Importing...  ```
