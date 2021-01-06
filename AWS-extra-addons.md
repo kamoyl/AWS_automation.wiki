@@ -1,0 +1,67 @@
+- SSM agent manual installation:
+  - **[SSM rpm](https://s3.eu-west-1.amazonaws.com/amazon-ssm-eu-west-1/latest/linux_amd64/amazon-ssm-agent.rpm)**
+  - ```aws ssm start-session --region=eu-west-1 --target [instance_id]```
+- packages and configuration management: *cloudformation* or *terraform*
+- reconfiguration ssh port to 2222:
+  - (SELinux) ```semanage port -a -t ssh_port_t -p tcp 2222```
+
+- AWS cli commands to use:
+  - EC2 instances:
+    - EC2 start instance: ```aws ec2 start-instances --instance-id [instance_id] --profile saml```
+    - EC2 stop instance: ```aws ec2 stop-instances --instance-id [instance_id] --profile saml```
+    - EC2 change instance termination option: ```aws ec2 modify-instance-attribute --instance-id [instance_id] --profile saml --attribute disableApiTermination --value false```
+    - EC2 termination instance: ```aws ec2 terminate-instances --instance-id [instance_id] --profile saml```
+    - EC2 instance status: ```aws ec2 describe-instance-status --profile saml --instance-ids [instance_id]```
+    - EC2 describe instance: ```aws ec2 describe-instances --profile saml --instance-id [instance_id]```
+    - EC2 list of all images (looooong time): ```aws ec2 describe-images --profile private --query 'Images[?CreationDate>=`2020-01-01`][]'```
+      - example: ```aws ec2 describe-images --profile private --query 'Images[?CreationDate>=][]' | jq -r '.[] | select(.Name == centos-7-8-hardened-v20200922-810e8100-07ea-420a-ac28-0fd46ab12bfd-ami-04a1e692b769c0f83.4) | .ImageId'```
+    - EC2 start instance from AMI with script: ```aws ec2 run-instances --image-id ami-abcd1234 --count 1 --instance-type m3.medium --key-name my-key-pair --subnet-id subnet-abcd1234 --security-group-ids sg-abcd1234 --user-data file://my_script.txt```
+  - EC2 AMIs:
+    - EC2 create an EBS-backed AMI from instance: ```aws ec2 create-image --instance-id [instance_id] --name "My server" --description "An AMI for my server"```
+    - EC2 show images of owner: ```aws ec2 describe-images --profile saml --owners "623623120519"```
+    - EC2 delete AMI image: ```aws ec2 deregister-image --profile saml --image-id [image_id]```
+  - EC2 volumes:
+    - EC2 create volumes from S3 snapshot: ```aws ec2 create-volume –snapshot-id snapshot_id --availability-zone zone```
+    - EC2 delete volume: ```aws ec2 delete-volume --profile saml --volume-id [vol_id]```
+  - EC2 security groups:
+    - EC2 security groups description: ```aws ec2 describe-security-groups --profile saml```
+    - EC2 security group add rule: ```aws ec2 authorize-security-group-ingress --group-id sg-903004f8 --protocol tcp --port 3389 --cidr 203.0.113.0/24```
+    - EC2 create security group: ```aws ec2 create-security-group --description <value> --group-name <value>```
+  - S3:
+    - S3 create snapshot from a volume: ```aws ec2 create-snapshot --profile saml --volume-id [volume-ID] --description "First fully described and TAGged snapshot" --tag-specifications 'ResourceType=snapshot,Tags=[{Key=purpose,Value=jenkins job},{Key=instance,Value=[instance_id]}]'```
+    - S3 delete snapshot: ```aws ec2 delete-snapshot --profile saml --snapshot-id```
+    - S3 details of volume's snapshots: ```aws ec2 describe-snapshots --filters Name=volume-id,Values=[volume-ID] --profile saml --query "Snapshots[*].[SnapshotId]"```
+    - S3 snapshots of an owner: ```aws ec2 describe-snapshots --filters "Name=owner-id,Values=623623120519" --profile saml```
+    - S3 buckets: ```aws s3 ls --profile saml```
+    - S3 buckets detailed API: ```aws s3api --profile saml```
+    - S3 buckets: put/get-policy... - important to get access from insnace, https access (KPN mandatory)
+  - configservice - needed often to check compliance of organization rules
+    - ```aws configservice describe-compliance-by-config-rule --profile saml```
+    - ```aws configservice --profile saml get-compliance-details-by-config-rule --config-rule-name s3-bucket-ssl-must-be-enabled```
+  - IAM
+    - identity of an account: ```aws sts get-caller-identity --profile saml```
+    - ```aws iam list-roles --profile saml | jq '.Roles[].RoleName'```
+    - ```aws iam get-role --profile saml --role-name kpn-developer```
+    - ```aws iam attach-role-policy --role-name YourNewRole --policy-arn arn:aws:iam::aws:policy/AmazonS3ReadOnlyAccess```
+    - ```aws iam detach-role-policy --profile saml --role-name ${AWS_EC2_ROLE} --policy-arn "${TERADATA_POLICY_ARN}"```
+    - get actual policy definition: ```aws iam get-policy-version --profile saml --policy-arn "arn:aws:iam::623623120519:policy/teradata_full-S3_access_from_EC2" --version-id "v1"```
+    - process of creating and assigning roles:
+      - find a boundary (ARN) to let the role to be created```aws iam list-policies --profile saml | grep kpn-permissions-boundary```
+      - create role: ```aws iam create-role --permissions-boundary ARN (kpn-permissions-boundary policy) --role-name YourNewRole --assume-role-policy-document file://YourNewRole-Trust-Policy.json```
+      - attach policy to role: ```aws iam attach-role-policy --role-name YourNewRole --policy-arn arn:aws:iam::aws:policy/AmazonS3ReadOnlyAccess```
+      - instance profile: ```aws iam create-instance-profile --instance-profile-name YourNewRole-Instance-Profile```
+      - add role to instance profile: ```aws iam add-role-to-instance-profile --role-name YourNewRole --instance-profile-name YourNewRole-Instance-Profile```
+      - assosiate instance with instance profile: ```aws ec2 associate-iam-instance-profile --instance-id YourInstanceId --iam-instance-profile Name=YourNewRole-Instance-Profile```
+      - check assosiations: ```aws ec2 describe-iam-instance-profile-associations```
+  - CloudWatch
+    - aws cloudwatch --profile saml describe-insight-rules
+    - decrypt message: ```aws --profile saml sts decode-authorization-message --encoded-message ......```
+  - EventBridge
+    - calls Lambda by Event
+  - CloudTrail
+    - aws cloudtrail lookup-events --profile saml --max-results 10
+  - SNS
+    #https://aws.amazon.com/blogs/startups/how-to-back-up-workloads-with-amazon-s3-ebs/
+  - AWS costs: ```aws ce get-cost-and-usage --profile saml --time-period Start=2020-07-01,End=2020-07-20 --filter  "Name=Dimensions,Key=REGION,Values=eu-west-1"```
+  - metrics: AmortizedCost , BlendedCost , NetAmortizedCost , NetUnblendedCost , NormalizedUsageAmount , UnblendedCost , UsageQuantity
+  - nice formatting: ```aws ec2 describe-volumes --profile saml | jq -r ".Volumes[] | .Attachments[] | {InstanceId}"```
