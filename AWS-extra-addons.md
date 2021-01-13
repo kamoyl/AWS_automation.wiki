@@ -58,6 +58,10 @@
     - decrypt message: ```aws --profile saml sts decode-authorization-message --encoded-message ......```
   - EventBridge
     - calls Lambda by Event
+    - useful help [creating EventBridge rule for lambda](https://docs.aws.amazon.com/eventbridge/latest/userguide/run-lambda-schedule.html)
+    - adding permissions for lambda: aws lambda add-permissions
+    - but GETTING a list of permissions of lambda is: get-policy
+    - TimeZone of cron expression is ALWAYS UTC: [expressions for rules](https://docs.aws.amazon.com/AmazonCloudWatch/latest/events/ScheduledEvents.html)
   - CloudTrail
     - aws cloudtrail lookup-events --profile saml --max-results 10
   - SNS
